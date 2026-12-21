@@ -78,5 +78,22 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding-top:16px;color:v
 
   <footer>Veedma Inc., 1875 Mission St Ste 103 #506, San Francisco, CA 94103. This page is educational and is not medical advice.</footer>
 </main>
+<script>
+(function () {
+  // The cold emails' links carry their UTM tags (sequence_content.py); copy them onto every
+  // veedma.com link, so GA4 there sees the email. Any other visit reaches veedma.com as a
+  // referral from www.veedmapartners.com, which is what it is.
+  var tags = [];
+  new URLSearchParams(location.search).forEach(function (v, k) {
+    if (/^utm_[a-z]+$/.test(k) && /^[\w.-]{1,64}$/.test(v)) tags.push([k, v]);
+  });
+  if (!tags.length) return;
+  document.querySelectorAll('a[href^="https://veedma.com"]').forEach(function (a) {
+    var u = new URL(a.href);
+    tags.forEach(function (t) { u.searchParams.set(t[0], t[1]); });
+    a.href = u.toString();
+  });
+})();
+</script>
 </body>
 </html>
